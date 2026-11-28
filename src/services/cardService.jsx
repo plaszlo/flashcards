@@ -32,10 +32,10 @@ export async function fetchCardData(method, cardId = null, cardContent = null){
     return data;
 }
 
-export async function fetchStudyData(method, cardIds = null){
+export async function fetchStudyData(method, subRoute = "", cardIds = null){
     const token = localStorage.getItem("token");
 
-    const route = cardIds ? `${API_URL}/Study/${cardIds}` : `${API_URL}/Study`;
+    const route = [API_URL, 'Study', subRoute].filter(Boolean).join("/");
 
     const requestOptions = {
         method: method,

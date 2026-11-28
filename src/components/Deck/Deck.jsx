@@ -1,4 +1,4 @@
-import { useDeck } from "../context/CardContext";
+import { useDeck } from "../../context/CardContext";
 import { DeckCard } from './DeckCard';
 import { LapsedDeck } from "./LapsedDeck";
 
@@ -39,7 +39,7 @@ export const Deck = () => {
 
         { lapsedList.length > 0 &&
             <>
-                <LapsedDeck list={lapsedList} getCountWidth={getCountWidth}/>
+                <LapsedDeck lapsedList={lapsedList} getCountWidth={getCountWidth}/>
                 <div className="border-b border-gray-200 pb-1 m-2 mb-0 dark:border-slate-800">
                     <span className="ml-3 dark:text-slate-300">Active Cards</span>
                     <span className={`inline-flex items-center justify-center pr-px h-7 ${getCountWidth(activeList.length)} bg-sky-100 rounded-full ml-2 dark:bg-slate-500`}>{activeList.length}</span>

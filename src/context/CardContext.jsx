@@ -57,7 +57,7 @@ export const CardProvider = ({children}) => {
 
 			const updatedList = cards.filter(card => 
 				card.cardId !== cardId);
-				console.log(updatedList);
+			console.log(updatedList);
 			setCards(updatedList);
 		} catch (error) {
 			console.error(error);
@@ -87,6 +87,20 @@ export const CardProvider = ({children}) => {
 		);
 	}
 
+	function bulkUpdateCards(updates){
+		const updateMap = new Map(
+			updates.map(update => [update.cardId, update.nextReview])
+		);
+
+		setCards(prev => prev.map(card => {
+			const nextReview = updateMap.get(card.cardId);
+
+			return nextReview !== undefined
+				? { ...card, nextReview }
+				: card;
+		}));
+	}
+
 	function updateDeck(/*amendedElements, updatedPart*/){
 		
 
@@ -112,6 +126,7 @@ export const CardProvider = ({children}) => {
 		removeCard,
 		updateCard,
 		removeLapsed,
+		bulkUpdateCards,
 		updateDeck
 	};
 	

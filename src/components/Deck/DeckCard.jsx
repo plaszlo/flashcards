@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useDeck } from '../context/CardContext';
+import { useDeck } from '../../context/CardContext';
 
 export const DeckCard = ({card, isLapsed}) => {
   const { cardId, term, definition } = card;
