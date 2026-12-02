@@ -45,7 +45,7 @@ export const LapsedDeck = ({lapsedList, getCountWidth}) => {
         </div>
         { showLapsedList && (
                 lapsedList.map(card => (
-                    <DeckCard key={card.cardId} card={card} isLapsed={true}/>
+                    <DeckCard key={card.cardId} card={card} status='lapsed'/>
                 ))
             ) 
         }

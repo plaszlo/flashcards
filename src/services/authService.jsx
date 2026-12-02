@@ -1,4 +1,5 @@
 const API_URL = import.meta.env.VITE_API_URL;
+// const API_URL = 'https://flashcards-backend-w9qi.onrender.com';
 
 async function postAuthRequest(endpoint, authDetails) {
     const response = await fetch(`${API_URL}/Auth/${endpoint}`, {

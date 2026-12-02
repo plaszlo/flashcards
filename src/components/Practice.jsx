@@ -60,6 +60,14 @@ export const Practice = () => {
         setLocalDailyList(dailyList);
     }, [dailyList]);
 
+    const repetitionCountEmphasis = {
+        0: 'text-lime-400',
+        1: 'text-emerald-400',
+        2: 'text-cyan-400',
+        3: 'text-blue-400',
+        4: 'text-violet-400'
+    }
+
   return (
     <div className="border border-gray-400 rounded-xl py-1 mb-10 dark:border-slate-800 dark:ring dark:ring-inset dark:ring-slate-800">
         <div className="grid grid-cols-3 items-center">
@@ -105,13 +113,16 @@ export const Practice = () => {
             ) : (
                 localDailyList.map(card => (
                     <div className="p-2 flex gap-2.5" key={card.cardId}>
-                        <span className={
-                            practiseRound === 2 ? (
-                                'bg-emerald-100 p-1 rounded w-1/2 h-fit dark:bg-mist-500' 
-                            ) : ( 
-                                'bg-sky-100 p-1 rounded w-1/2 h-fit dark:bg-slate-500'
-                            ) }
-                        >{card.term}</span>
+                        <span
+                            className={
+                                practiseRound === 2
+                                ? 'flex justify-between items-center bg-emerald-100 p-1 rounded w-1/2 h-fit dark:bg-mist-500'
+                                : 'flex justify-between items-center bg-sky-100 p-1 rounded w-1/2 h-fit dark:bg-slate-500'
+                            }
+                            >
+                            <span>{card.term}</span>
+                            <span className={repetitionCountEmphasis[card.repetition]}>R{card.repetition}</span>
+                        </span>
                         <span className={
                             practiseRound === 2 ? (
                                 'bg-emerald-100 p-1 rounded w-1/2 dark:bg-mist-500' 
