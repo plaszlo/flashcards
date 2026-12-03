@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDeck } from '../context/CardContext';
 
 export const Calendar = () => {
-    const { calendarCards, setDailyList } = useDeck();
-    const [selectedIndex, setSelectedIndex] = useState(0);
+    const { calendarCards, setDailyList, selectedDayIndex, setSelectedDayIndex } = useDeck();
     
     const nameOfDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const today = new Date();
@@ -54,7 +53,6 @@ export const Calendar = () => {
     const calendarDays = groupCardsByDate(calendarCards);
 
     useEffect(() => {
-        // console.log(calendarDays[0].cards)
     }, []);
 
     return (
@@ -81,19 +79,19 @@ export const Calendar = () => {
                             className='dark:text-slate-300'
                         >{element}</div>
                     ))}
-                    { passedDaysOfWeek.map((day, index) => (
+                    {passedDaysOfWeek.map((day, index) => (
                         <span key={index}>{day}</span>
-                    )) }
+                    ))}
                     {calendarDays.map((date, index) => (
                         <button
                             key={index}
                             className={`bg-sky-100 rounded cursor-pointer hover:bg-[oklch(91%_0.026_236.824)] dark:bg-slate-500 dark:hover:bg-slate-600 border-2 ${
-                                selectedIndex === index 
+                                selectedDayIndex === index 
                                     ? 'border-sky-600 dark:border-sky-400' 
                                     : 'border-transparent'
                             }`}
                             onClick={() => {
-                                setSelectedIndex(index);
+                                setSelectedDayIndex(index);
                                 setDailyList(date.cards);
                             }}
                         >

@@ -8,6 +8,7 @@ export const CardProvider = ({children}) => {
 	const [cards, setCards] = useState([]);
 	const [calendarCards, setCalendarCards] = useState([]);
 	const [dailyList, setDailyList] = useState([]);
+	const [selectedDayIndex, setSelectedDayIndex] = useState(0);
 
 	const { isLoggedIn } = useContext(AuthContext);
 	
@@ -121,7 +122,9 @@ export const CardProvider = ({children}) => {
 		cards,
 		calendarCards,
 		dailyList,
+		selectedDayIndex,
 		setDailyList,
+		setSelectedDayIndex,
 		addCard,
 		removeCard,
 		updateCard,
