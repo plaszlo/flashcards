@@ -25,7 +25,7 @@ function shuffle(array) {
 }
 
 export const Practice = () => {
-    const { dailyList, selectedDayIndex } = useDeck();
+    const { dailyList, selectedDayIndex, bulkUpdateCards } = useDeck();
     const [localDailyList, setLocalDailyList] = useState(dailyList);
     const [practiseRound, setPractiseRound] = useState(0);
     const [practisedCards, setPractisedCards] = useState(new Set());
@@ -38,15 +38,23 @@ export const Practice = () => {
         practiceCompleteSFX: new Audio(practiceCompleteSFX)
     })
 
-    const dailyListWithReps = Object.fromEntries(
-        dailyList.map(card => [card.cardId, card.repetition])
-    );
+    const dailyListUpdate = dailyList.map(card => ({
+        cardId: card.cardId,
+        repetition: card.repetition,
+        lastReview: card.lastReview,
+        nextReview: card.nextReview
+    }));
 
-    function handleWordsSubmit(){
+    async function handleWordsSubmit(){
         setPractiseRound(0);
         setPractisedCards(new Set());
-        fetchStudyData("PATCH", "Schedule", dailyListWithReps);
-            setPracticeStatus('EMPTY');
+        try {
+            const updates = await fetchStudyData("PATCH", "Schedule", dailyListUpdate);
+            bulkUpdateCards(updates);
+            setPracticeStatus('FORBIDDEN');
+        } catch (error) {
+            console.error(error);
+        } 
     }
 
     // Declared BEFORE currentControl uses it
@@ -72,7 +80,8 @@ export const Practice = () => {
         },
     };
 
-    const currentControl = PRACTICE_CONTROLS[practiceStatus];
+    const currentControl = PRACTICE_CONTROLS[practiceStatus]
+        ?? PRACTICE_CONTROLS.FORBIDDEN;
 
     // Handle round progression & completion
     useEffect(() => {
@@ -99,6 +108,7 @@ export const Practice = () => {
         setPractiseRound(0);
         setPractisedCards(new Set());
         setPracticeStatus(dailyList.length > 0 && selectedDayIndex === 0 ? 'READY' : 'FORBIDDEN');
+        // console.log(dailyListWithData);
     }, [dailyList, selectedDayIndex]);
 
   return (

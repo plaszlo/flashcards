@@ -90,14 +90,19 @@ export const CardProvider = ({children}) => {
 
 	function bulkUpdateCards(updates){
 		const updateMap = new Map(
-			updates.map(update => [update.cardId, update.nextReview])
+			updates.map(update => [update.cardId, update])
 		);
 
 		setCards(prev => prev.map(card => {
-			const nextReview = updateMap.get(card.cardId);
+			const update = updateMap.get(card.cardId);
 
-			return nextReview !== undefined
-				? { ...card, nextReview }
+			return update
+				? {
+					...card, 
+					nextReview: update.nextReview,
+					repetition: update.repetition,
+					lastReview: update.lastReview
+				 }
 				: card;
 		}));
 	}
