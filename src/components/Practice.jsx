@@ -25,12 +25,14 @@ function shuffle(array) {
 }
 
 export const Practice = () => {
-    const { dailyList, selectedDayIndex, bulkUpdateCards } = useDeck();
-    const [localDailyList, setLocalDailyList] = useState(dailyList);
+    const { selectedDayIndex, bulkUpdateCards, calendarDayList } = useDeck();
+    const updatedList = calendarDayList[selectedDayIndex]?.cards ?? [];
+
+    const [practiceList, setPracticeList] = useState(updatedList);
     const [practiseRound, setPractiseRound] = useState(0);
-    const [practisedCards, setPractisedCards] = useState(new Set());
+    const [solvedCards, setSolvedCards] = useState(new Set());
     const [practiceStatus, setPracticeStatus] = useState(
-        dailyList.length > 0 ? 'READY' : 'FORBIDDEN'
+        practiceList.length > 0 ? 'READY' : 'FORBIDDEN'
     );
 
     const audioRef = useRef({
@@ -38,7 +40,7 @@ export const Practice = () => {
         practiceCompleteSFX: new Audio(practiceCompleteSFX)
     })
 
-    const dailyListUpdate = dailyList.map(card => ({
+    const listData = practiceList.map(card => ({
         cardId: card.cardId,
         repetition: card.repetition,
         lastReview: card.lastReview,
@@ -47,11 +49,10 @@ export const Practice = () => {
 
     async function handleWordsSubmit(){
         setPractiseRound(0);
-        setPractisedCards(new Set());
+        setSolvedCards(new Set());
         try {
-            const updates = await fetchStudyData("PATCH", "Schedule", dailyListUpdate);
+            const updates = await fetchStudyData("PATCH", "Schedule", listData);
             bulkUpdateCards(updates);
-            setPracticeStatus('FORBIDDEN');
         } catch (error) {
             console.error(error);
         } 
@@ -86,11 +87,11 @@ export const Practice = () => {
     // Handle round progression & completion
     useEffect(() => {
         if (
-            localDailyList.length > 0 &&
-            practisedCards.size === localDailyList.length
+            practiceList.length > 0 &&
+            solvedCards.size === practiceList.length
         ) {
             if (practiseRound === 0) {
-                setPractisedCards(new Set());
+                setSolvedCards(new Set());
                 setPractiseRound(1);
                 audioRef.current.practiceRoundSFX.currentTime = 0;
                 audioRef.current.practiceRoundSFX.play();
@@ -101,15 +102,14 @@ export const Practice = () => {
                 audioRef.current.practiceCompleteSFX.play();
             }
         }
-    }, [practisedCards, localDailyList.length, practiseRound]);
+    }, [solvedCards, practiceList.length, practiseRound]);
 
     useEffect(() => {
-        setLocalDailyList(dailyList);
+        setPracticeList(updatedList);
         setPractiseRound(0);
-        setPractisedCards(new Set());
-        setPracticeStatus(dailyList.length > 0 && selectedDayIndex === 0 ? 'READY' : 'FORBIDDEN');
-        // console.log(dailyListWithData);
-    }, [dailyList, selectedDayIndex]);
+        setSolvedCards(new Set());
+        setPracticeStatus(updatedList.length > 0 && selectedDayIndex === 0 ? 'READY' : 'FORBIDDEN');
+    }, [calendarDayList, selectedDayIndex]);
 
   return (
     <div className="border border-gray-400 rounded-xl py-1 mb-10 dark:border-slate-800 dark:ring dark:ring-inset dark:ring-slate-800">
@@ -123,7 +123,7 @@ export const Practice = () => {
                     } ${currentControl.color}`}
                 />
                 <i 
-                    onClick={() => setLocalDailyList(shuffle([...localDailyList]))} 
+                    onClick={() => setPracticeList(shuffle([...practiceList]))} 
                     className={`bi bi-arrow-repeat text-[30px] ml-2 ${practiceStatus === 'FORBIDDEN'
                         ? 'text-gray-300 dark:text-slate-700'
                         : 'cursor-pointer text-blue-700 hover:drop-shadow-[0_0_10px_rgba(59,130,246,0.9)]'
@@ -144,18 +144,18 @@ export const Practice = () => {
             </div>
         </div>
         {practiceStatus === 'IN_PROGRESS' ? (
-            localDailyList.map(card => (
+            practiceList.map(card => (
                 <PracticeCard 
                     key={card.cardId}
                     card={card} 
-                    isPractised={practisedCards.has(card.cardId)}
+                    isPractised={solvedCards.has(card.cardId)}
                     onPractised={(cardId) => {
-                        setPractisedCards(prev => new Set(prev).add(cardId));
+                        setSolvedCards(prev => new Set(prev).add(cardId));
                     }}
                 />
             ))
         ) : (
-            localDailyList.map(card => (
+            practiceList.map(card => (
                 <div className="p-2 flex gap-2.5" key={card.cardId}>
                     <span 
                         className={`flex justify-between items-center p-1 rounded w-1/2 h-fit ${

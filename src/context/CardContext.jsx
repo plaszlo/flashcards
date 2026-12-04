@@ -1,16 +1,16 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import { fetchCardData, fetchStudyData } from "../services/cardService";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { fetchCardData } from "../services/cardService";
+import { getCardLists } from "../utils/cardProcessor";
 import { AuthContext } from "./AuthContext";
 
 const CardContext = createContext();
 
 export const CardProvider = ({children}) => {
 	const [cards, setCards] = useState([]);
-	const [calendarCards, setCalendarCards] = useState([]);
-	const [dailyList, setDailyList] = useState([]);
 	const [selectedDayIndex, setSelectedDayIndex] = useState(0);
 
 	const { isLoggedIn } = useContext(AuthContext);
+	const { lapsedList, activeList, completedList, calendarDayList } = useMemo(() => getCardLists(cards), [cards]);
 	
 	useEffect(() => {
         if (!isLoggedIn) {
@@ -25,20 +25,6 @@ export const CardProvider = ({children}) => {
             } catch (error) {
                 console.error(error);
             }
-
-			try {
-				const data = await fetchStudyData("GET");
-				setCalendarCards(data);
-
-				const today = new Date().toISOString().split("T")[0];
-				const todaysList = data.filter(card =>
-					card.nextReview.split("T")[0] === today
-				);
-
-				setDailyList(todaysList);
-			} catch (error) {
-				console.error("Failed to fetch practice list:", error);
-			}
         }
         loadCards();
     }, [isLoggedIn]);
@@ -58,7 +44,6 @@ export const CardProvider = ({children}) => {
 
 			const updatedList = cards.filter(card => 
 				card.cardId !== cardId);
-			console.log(updatedList);
 			setCards(updatedList);
 		} catch (error) {
 			console.error(error);
@@ -76,7 +61,6 @@ export const CardProvider = ({children}) => {
 			);
 
 			setCards(updatedList);
-			console.log(updatedList);
 		} catch (error) {
 			console.error(error);
 		}
@@ -107,35 +91,19 @@ export const CardProvider = ({children}) => {
 		}));
 	}
 
-	function updateDeck(/*amendedElements, updatedPart*/){
-		
-
-		// const updatedList = state.cardList.map(card => 
-		// 	amendedElements.has(card.id)
-		// 		? { ...card, ...updatedPart }
-		// 		: card
-		// )
-		// dispatch({
-		// 	type: 'UPDATE_LIST',
-		// 	payload: {
-		// 		cardList: updatedList
-		// 	}
-		// })
-	}
-
 	const value = {
 		cards,
-		calendarCards,
-		dailyList,
 		selectedDayIndex,
-		setDailyList,
+		lapsedList, 
+		activeList, 
+		completedList, 
+		calendarDayList,
 		setSelectedDayIndex,
 		addCard,
 		removeCard,
 		updateCard,
 		removeLapsed,
-		bulkUpdateCards,
-		updateDeck
+		bulkUpdateCards
 	};
 	
 	return (

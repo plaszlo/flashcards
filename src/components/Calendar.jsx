@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useDeck } from '../context/CardContext';
 
 export const Calendar = () => {
-    const { calendarCards, setDailyList, selectedDayIndex, setSelectedDayIndex } = useDeck();
+    const { selectedDayIndex, setSelectedDayIndex, calendarDayList } = useDeck();
     
     const nameOfDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const today = new Date();
@@ -23,37 +23,6 @@ export const Calendar = () => {
             (((thisWeeksThursday - yearStart) / 86400000) + 1) / 7
         );
     }
-
-    function groupCardsByDate(cards) {
-        const grouped = new Map();
-
-        for (let i = 0; i <= 21; i++) {
-            const date = new Date(today);
-            date.setDate(today.getDate() + i);
-
-            const dateString = date.toISOString().split("T")[0];
-
-            grouped.set(dateString, []);
-        }
-
-        cards.forEach(card => {
-            const date = card.nextReview.split("T")[0];
-
-            if (grouped.has(date)) {
-                grouped.get(date).push(card);
-            }
-        });
-
-        return Array.from(grouped, ([date, cards]) => ({
-            date,
-            cards
-        }));
-    }
-
-    const calendarDays = groupCardsByDate(calendarCards);
-
-    useEffect(() => {
-    }, []);
 
     return (
         <div className="border border-gray-400 rounded-xl p-2 mb-10  dark:border-slate-800 dark:ring dark:ring-inset dark:ring-slate-800">
@@ -82,7 +51,7 @@ export const Calendar = () => {
                     {passedDaysOfWeek.map((day, index) => (
                         <span key={index}>{day}</span>
                     ))}
-                    {calendarDays.map((date, index) => (
+                    {calendarDayList.map((date, index) => (
                         <button
                             key={index}
                             className={`bg-sky-100 rounded cursor-pointer hover:bg-[oklch(91%_0.026_236.824)] dark:bg-slate-500 dark:hover:bg-slate-600 border-2 ${
@@ -92,7 +61,6 @@ export const Calendar = () => {
                             }`}
                             onClick={() => {
                                 setSelectedDayIndex(index);
-                                setDailyList(date.cards);
                             }}
                         >
                             {date.cards.length}
