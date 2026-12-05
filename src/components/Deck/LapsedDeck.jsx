@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { useDeck } from "../../context/CardContext";
-import { fetchStudyData } from "../../services/cardService";
+import { fetchStudyData, fetchCardData } from "../../services/cardService";
 import { DeckCard } from './DeckCard';
 
 export const LapsedDeck = ({lapsedList, getCountWidth}) => {
@@ -27,7 +27,7 @@ export const LapsedDeck = ({lapsedList, getCountWidth}) => {
         if (!confirmed) return;
 
         try {
-            await fetchStudyData("POST", "BulkDelete", lapsedListIds);
+            await fetchCardData("POST", "BulkDelete", null, lapsedListIds);
             removeLapsed(lapsedListIds);
             toast.success("Lapsed cards are deleted successfully");
         } catch (error) {
@@ -45,7 +45,7 @@ export const LapsedDeck = ({lapsedList, getCountWidth}) => {
         </div>
         { showLapsedList && (
                 lapsedList.map(card => (
-                    <DeckCard key={card.cardId} card={card} isLapsed={true}/>
+                    <DeckCard key={card.cardId} card={card} status='lapsed'/>
                 ))
             ) 
         }

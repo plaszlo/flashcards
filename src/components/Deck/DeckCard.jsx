@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useDeck } from '../../context/CardContext';
 
-export const DeckCard = ({card, isLapsed}) => {
+export const DeckCard = ({card, status}) => {
   const { cardId, term, definition } = card;
   const { removeCard, updateCard } = useDeck();
   const textareaRef = useRef();
@@ -22,10 +22,16 @@ export const DeckCard = ({card, isLapsed}) => {
     updateCard(cardId, cardContent);
   }
 
+  const STATUS_STYLES = {
+    active: 'bg-sky-100 hover:bg-[oklch(91%_0.026_236.824)] dark:bg-slate-500 dark:hover:bg-slate-600',
+    lapsed: 'bg-red-100 hover:bg-[oklch(89.5%_0.032_17.717)] dark:bg-[rgb(142,98,98)] dark:hover:bg-[oklch(49.5%_0.058_19.102)]',
+    completed: 'bg-green-100 hover:bg-[#cdebd5] dark:bg-[rgb(98,142,110)] dark:hover:bg-[oklch(50.5%_0.062_145)]',
+  }
+
   return (
     <div className='p-2 flex gap-2.5'>
       <input 
-        className={`${isLapsed ? 'bg-red-100 hover:bg-[oklch(89.5%_0.032_17.717)] dark:bg-[rgb(142,98,98)] dark:hover:bg-[oklch(49.5%_0.058_19.102)]' : 'bg-sky-100 hover:bg-[oklch(91%_0.026_236.824)] dark:bg-slate-500 dark:hover:bg-slate-600'} w-1/2 rounded p-1 whitespace-pre-line wrap-break-word min-w-0 overflow-hidden resize-none h-fit`}
+        className={`${STATUS_STYLES[status]} w-1/2 rounded p-1 whitespace-pre-line wrap-break-word min-w-0 overflow-hidden resize-none h-fit`}
         maxLength={30}
         value={termInput}
         onBlur={handleUpdate}
@@ -36,7 +42,7 @@ export const DeckCard = ({card, isLapsed}) => {
         }
       ></input>
       <textarea 
-        className={`${ isLapsed ? 'bg-red-100 hover:bg-[oklch(89.5%_0.032_17.717)] dark:bg-[rgb(142,98,98)] dark:hover:bg-[oklch(49.5%_0.058_19.102)]' : 'bg-sky-100 hover:bg-[oklch(91%_0.026_236.824)] dark:bg-slate-500 dark:hover:bg-slate-600'}  w-1/2 rounded p-1 whitespace-pre-line wrap-break-word min-w-0 overflow-hidden resize-none`}
+        className={`${STATUS_STYLES[status]}  w-1/2 rounded p-1 whitespace-pre-line wrap-break-word min-w-0 overflow-hidden resize-none`}
         ref={textareaRef}
         value={definitionInput}
         onBlur={handleUpdate}

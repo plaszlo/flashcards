@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-async function postAuthRequest(endpoint, authDetails) {
-    const response = await fetch(`${API_URL}/Auth/${endpoint}`, {
+async function postAuthRequest(subRoute, authDetails) {
+    const response = await fetch(`${API_URL}/Auth/${subRoute}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(authDetails)
@@ -23,7 +23,7 @@ async function postAuthRequest(endpoint, authDetails) {
 export const register = (authDetails) => postAuthRequest("Register", authDetails);
 export const login = (authDetails) => postAuthRequest("Login", authDetails);
 
-async function userSettings(method, endpoint, authDetails = {}) {
+async function userSettings(method, subRoute = "", authDetails = {}) {
     const token = localStorage.getItem("token");
 
     const requestOptions = { 
@@ -35,7 +35,7 @@ async function userSettings(method, endpoint, authDetails = {}) {
         body: JSON.stringify(authDetails)
     }
 
-    const response = await fetch(`${API_URL}/User/${endpoint}`, requestOptions);
+    const response = await fetch(`${API_URL}/User/${subRoute}`, requestOptions);
 
     const data = await response.json();
 
@@ -50,5 +50,5 @@ async function userSettings(method, endpoint, authDetails = {}) {
     return true
 }
 
-export const amendUser = (authDetails) => userSettings("PUT", "UpdateUser", authDetails);
-export const deleteUser = () => userSettings("DELETE", "User");
+export const amendUser = (authDetails) => userSettings("PATCH", "Update", authDetails);
+export const deleteUser = () => userSettings("DELETE");

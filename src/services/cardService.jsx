@@ -1,9 +1,8 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-export async function fetchCardData(method, cardId = null, cardContent = null){
+export async function fetchCardData(method, subRoute = "", cardId = null, cardContent = null){
     const token = localStorage.getItem("token");
-
-    const route = cardId ? `${API_URL}/Card/${cardId}` : `${API_URL}/Card`;
+    const route = [API_URL, 'Card', subRoute, cardId].filter(Boolean).join("/");
 
     const requestOptions = {
         method: method,
@@ -31,9 +30,8 @@ export async function fetchCardData(method, cardId = null, cardContent = null){
     return data;
 }
 
-export async function fetchStudyData(method, subRoute = "", cardIds = null){
+export async function fetchStudyData(method, subRoute = "", cardContent = null){
     const token = localStorage.getItem("token");
-
     const route = [API_URL, 'Study', subRoute].filter(Boolean).join("/");
 
     const requestOptions = {
@@ -41,9 +39,9 @@ export async function fetchStudyData(method, subRoute = "", cardIds = null){
         headers: {"Authorization": `Bearer ${token}`}
     }
     
-    if (cardIds !== null && cardIds !== undefined){
+    if (cardContent !== null && cardContent !== undefined){
         requestOptions.headers["Content-Type"] = "application/json";
-        requestOptions.body = JSON.stringify(cardIds);
+        requestOptions.body = JSON.stringify(cardContent);
     }
 
     const response = await fetch(route, requestOptions);
