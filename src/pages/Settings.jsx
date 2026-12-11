@@ -2,6 +2,7 @@ import { toast } from "react-toastify";
 import { updateUser, deleteUser } from "../services/authService";
 import { AuthContext } from "../context/AuthContext";
 import { useContext, useEffect, useState } from "react";
+import { UserGuide } from "../components/UserGuide";
 
 export const Settings = () => {
    const { logout, isDemoAccount, userData, setUserData } = useContext(AuthContext);
@@ -47,14 +48,14 @@ export const Settings = () => {
 
    return (
       <main className="max-w-7xl mx-auto p-5 min-h-screen dark:bg-slate-900">
-         <div className="max-w-xl mx-auto border border-gray-400 rounded-xl p-2 dark:border-slate-800 dark:ring dark:ring-inset dark:ring-slate-800">
+         <div className="max-w-xl mx-auto mb-5 border border-gray-400 rounded-xl p-2 dark:border-slate-800 dark:ring dark:ring-inset dark:ring-slate-800">
             <h1 className="text-xl font-semibold mb-5 dark:text-slate-300 ">Settings</h1>
             <form onSubmit={handleAmend} className='mx-3 border-b border-gray-200 dark:border-b dark:border-slate-800'>
                <div className="grid grid-cols-4 gap-2">
                   <label htmlFor="name" className=" mb-2 dark:text-slate-300">User Name</label>
-                  <input value={nameInput} onChange={(e) => setNameInput(e.target.value)} type="text" id="name" className="mb-2 bg-gray-100 col-span-3 px-1 dark:bg-slate-300" placeholder="Type new name here ..." />
+                  <input value={nameInput} onChange={(e) => setNameInput(e.target.value)} type="text" id="name" className="mb-2 bg-gray-100 col-span-3 px-1 dark:bg-slate-300" />
                   <label htmlFor="email" className=" mb-2 dark:text-slate-300">Email</label>
-                  <input value={emailInput} onChange={(e) => setEmailInput(e.target.value)} type="email" id="email" className="mb-2 bg-gray-100 col-span-3 px-1 dark:bg-slate-300" placeholder="Type new email here ..." />
+                  <input value={emailInput} onChange={(e) => setEmailInput(e.target.value)} type="email" id="email" className="mb-2 bg-gray-100 col-span-3 px-1 dark:bg-slate-300" />
                </div>
                <div className="text-center my-5">
                   <button 
@@ -74,6 +75,7 @@ export const Settings = () => {
                </div>
             </div>
          </div>
+         <UserGuide />
       </main>
    )
 }
