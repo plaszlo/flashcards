@@ -1,11 +1,17 @@
 const API_URL = import.meta.env.VITE_API_URL;
 
-async function postAuthRequest(subRoute, authDetails) {
-    const response = await fetch(`${API_URL}/Auth/${subRoute}`, {
+async function postAuthRequest(subRoute, authContent) {
+    const requestOptions = { 
         method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(authDetails)
-    });
+        headers: {}
+    }
+
+    if(authContent !== null && authContent !== undefined){
+        requestOptions.headers["Content-Type"] = "application/json";
+        requestOptions.body = JSON.stringify(authContent);
+    }
+
+    const response = await fetch(`${API_URL}/Auth/${subRoute}`, requestOptions);
 
     const data = await response.json();
 
@@ -17,25 +23,33 @@ async function postAuthRequest(subRoute, authDetails) {
         throw new Error(errorMessage);
     }
 
-    return data.token;
+    return data;
 }
 
-export const register = (authDetails) => postAuthRequest("Register", authDetails);
-export const login = (authDetails) => postAuthRequest("Login", authDetails);
+export const register = (authContent) => postAuthRequest("Register", authContent);
+export const login = (authContent) => postAuthRequest("Login", authContent);
+export const demoLogin = () => postAuthRequest("DemoLogin");
 
-async function userSettings(method, subRoute = "", authDetails = {}) {
+async function userSettings(method, subRoute = "", authContent = null) {
     const token = localStorage.getItem("token");
 
     const requestOptions = { 
         method: method,
         headers: {
-            "content-type": "application/json",
             "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify(authDetails)
+        }
+    }
+
+    if(authContent !== null && authContent !== undefined){
+        requestOptions.headers["Content-Type"] = "application/json";
+        requestOptions.body = JSON.stringify(authContent);
     }
 
     const response = await fetch(`${API_URL}/User/${subRoute}`, requestOptions);
+
+    if (response.status === 204){
+        return true;
+    }
 
     const data = await response.json();
 
@@ -47,8 +61,9 @@ async function userSettings(method, subRoute = "", authDetails = {}) {
         throw new Error(errorMessage);
     }
 
-    return true
+    return data;
 }
 
-export const amendUser = (authDetails) => userSettings("PATCH", "Update", authDetails);
+export const updateUser = (authContent) => userSettings("PATCH", "Update", authContent);
 export const deleteUser = () => userSettings("DELETE");
+export const getUserData = () => userSettings("GET", "Data");

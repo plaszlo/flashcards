@@ -46,7 +46,7 @@ export const AddCard = () => {
                         e.target.style.height = `${e.target.scrollHeight}px`;
                     }}
                 ></textarea>
-                <button type="submit" className="bg-green-700 text-white rounded px-4 py-1 h-fit cursor-pointer hover:bg-green-800"><i className="bi bi-plus-lg [-webkit-text-stroke:0.5px]"></i></button>
+                <button type="submit" className="bg-green-700 text-white rounded px-4 py-1 h-fit cursor-pointer hover:bg-green-800 dark:text-slate-900"><i className="bi bi-plus-lg [-webkit-text-stroke:0.5px]"></i></button>
             </div>
             
         </form>

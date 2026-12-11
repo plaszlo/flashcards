@@ -40,8 +40,8 @@ export const LapsedDeck = ({lapsedList, getCountWidth}) => {
         <div className="border-b border-gray-200 pb-1 m-2 mb-0 dark:border-b dark:border-gray-800">
             <span className="ml-3 dark:text-slate-300">Lapsed Cards</span>
             <span onClick={() => setShowLapsedList(!showLapsedList)} className={`inline-flex items-center justify-center pr-px h-7 ${getCountWidth(lapsedList.length)} bg-red-100 rounded-full ml-2 cursor-pointer hover:bg-[oklch(89.5%_0.032_17.717)] dark:bg-[rgb(142,98,98)] dark:hover:bg-[oklch(49.5%_0.058_19.102)]`}>{lapsedList.length}</span>
-            <i onClick={handleSchedule} className="bi bi-calendar-plus text-green-700 rounded-full px-2 py-0.5 cursor-pointer hover:drop-shadow-[0_0_10px_rgba(80,230,80,0.9)]"></i>
-            <i onClick={handledDelete} className="bi bi-trash text-red-700 rounded-full px-2 py-0.5 cursor-pointer hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.9)]"></i>
+            <i onClick={handleSchedule} className="bi bi-calendar-plus text-xl text-green-700 rounded-full ml-1 px-2 py-0.5 cursor-pointer hover:drop-shadow-[0_0_10px_rgba(80,230,80,0.7)]"></i>
+            <i onClick={handledDelete} className="bi bi-trash text-xl text-red-700 rounded-full px-2 py-0.5 cursor-pointer hover:drop-shadow-[0_0_10px_rgba(239,68,68,0.7)]"></i>
         </div>
         { showLapsedList && (
                 lapsedList.map(card => (
